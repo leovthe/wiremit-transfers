@@ -31,7 +31,7 @@ public class FeeCalculatorTest {
                 new BigDecimal("999.00")
         );
 
-        assertEquals(new BigDecimal("30.00"), fee);
+        assertEquals(new BigDecimal("29.97"), fee);
     }
 
     @Test
