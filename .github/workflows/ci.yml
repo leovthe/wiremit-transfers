@@ -3,9 +3,9 @@ name: Wiremit Transfers CI
 
 on:
   push:
-    branches: [ main, master ]
+    branches: [ master ]
   pull_request:
-    branches: [ main, master ]
+    branches: [ master ]
 
 jobs:
   test:
@@ -36,13 +36,12 @@ jobs:
           distribution: temurin
           java-version: '21'
           cache: maven
-
-      - name: Make Maven wrapper executable
-        run: chmod +x mvnw
+          cache-dependency-path: wiremit-transfers/pom.xml
 
       - name: Run tests
+        working-directory: wiremit-transfers
         env:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/wiremit
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
-        run: ./mvnw clean test
+        run: chmod +x mvnw && ./mvnw clean test
