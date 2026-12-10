@@ -66,5 +66,36 @@ public class TransferController {
         return ResponseEntity.ok(toResponse(transfer));
     }
 
+    // Get all transfers belonging to a customer
+    @GetMapping("/customers/{id}/transfers")
+    public ResponseEntity<List<TransferResponse>> getCustomerTransfers(
+            @PathVariable Long id,
+            @RequestParam(required = false) String status
+    ) {
 
+        // Retrieve customer transfers and convert each entity into a DTO
+        List<TransferResponse> transfers = transferService
+                .getCustomerTransfers(id, status)
+                .stream()
+                .map(this::toResponse)
+                .toList();
+
+        return ResponseEntity.ok(transfers);
+    }
+
+    // Convert Transfer entity into TransferResponse DTO
+    private TransferResponse toResponse(Transfer transfer) {
+
+        return new TransferResponse(
+                transfer.getId(),
+                transfer.getCustomerId(),
+                transfer.getRecipientId(),
+                transfer.getAmount(),
+                transfer.getFee(),
+                transfer.getAmountTotal(),
+                transfer.getStatus(),
+                transfer.getConfirmationCode(),
+                transfer.getCreatedAt()
+        );
+    }
 }
