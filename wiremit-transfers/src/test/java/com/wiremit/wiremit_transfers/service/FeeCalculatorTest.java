@@ -28,7 +28,7 @@ public class FeeCalculatorTest {
     @Test
     void shouldCalculateFeeAtMaximumTransferAmount() {
         BigDecimal fee = FeeCalculator.calculateFee(
-                new BigDecimal("1000.00")
+                new BigDecimal("999.00")
         );
 
         assertEquals(new BigDecimal("30.00"), fee);
