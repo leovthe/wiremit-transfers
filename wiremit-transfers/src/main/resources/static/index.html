@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Wiremit Transfers</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Wiremit Transfers</h1>
+    <p>Money Transfer Management System</p>
+    <div id="healthStatus">Checking API connection...</div>
+</header>
+
+<main>
+
+    <!-- Create Transfer -->
+    <section>
+        <h2>Create a Transfer</h2>
+        <p>Send money to a saved recipient.</p>
+
+        <form id="createTransferForm">
+
+            <label for="customerId">Customer ID</label>
+            <input type="number" id="customerId" min="1" required>
+
+            <label for="recipientId">Recipient ID</label>
+            <input type="number" id="recipientId" min="1" required>
+
+            <label for="amount">Amount (USD)</label>
+            <input type="number" id="amount"
+                   min="10" max="1000" step="0.01" required>
+
+            <button type="submit">Create Transfer</button>
+        </form>
+
+        <div id="createTransferResult"></div>
+    </section>
+
+
+    <!-- Retrieve Transfer -->
+    <section>
+        <h2>Retrieve a Transfer</h2>
+        <p>View the details and current status of a transfer.</p>
+
+        <form id="getTransferForm">
+
+            <label for="transferId">Transfer ID</label>
+            <input type="number" id="transferId" min="1" required>
+
+            <button type="submit">Find Transfer</button>
+        </form>
+
+        <div id="getTransferResult"></div>
+    </section>
+
+
+    <!-- Cancel Transfer -->
+    <section>
+        <h2>Cancel a Transfer</h2>
+        <p>Only transfers with PENDING status can be cancelled.</p>
+
+        <form id="cancelTransferForm">
+
+            <label for="cancelTransferId">Transfer ID</label>
+            <input type="number" id="cancelTransferId" min="1" required>
+
+            <button type="submit">Cancel Transfer</button>
+        </form>
+
+        <div id="cancelTransferResult"></div>
+    </section>
+
+
+    <!-- Customer Transfer History -->
+    <section>
+        <h2>Customer Transfer History</h2>
+        <p>View transfers belonging to a customer and filter by status.</p>
+
+        <form id="customerTransfersForm">
+
+            <label for="historyCustomerId">Customer ID</label>
+            <input type="number" id="historyCustomerId" min="1" required>
+
+            <label for="statusFilter">Filter by Status</label>
+
+            <select id="statusFilter">
+                <option value="">All Transfers</option>
+                <option value="PENDING">Pending</option>
+                <option value="PAID">Paid</option>
+                <option value="FAILED">Failed</option>
+                <option value="CANCELLED">Cancelled</option>
+            </select>
+
+            <button type="submit">Load Transfers</button>
+        </form>
+
+        <div id="customerTransfersResult"></div>
+    </section>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
