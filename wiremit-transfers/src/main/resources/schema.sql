@@ -182,14 +182,14 @@ CREATE TABLE IF NOT EXISTS transfers (
 -- ==========================================
 
 -- Quickly retrieve transfers belonging to a customer
-CREATE INDEX idx_transfers_customer
+CREATE INDEX IF NOT EXISTS idx_transfers_customer
     ON transfers(customer_id);
 
 -- Quickly retrieve transfers by status and creation date
 -- Useful when identifying pending transfers older than 1 hour
-CREATE INDEX idx_transfers_status_created
+CREATE INDEX IF NOT EXISTS idx_transfers_status_created
     ON transfers(status, created_at DESC);
 
 -- Quickly retrieve recipients belonging to a customer
-CREATE INDEX idx_recipients_customer
+CREATE INDEX IF NOT EXISTS idx_recipients_customer
     ON recipients(customer_id);
