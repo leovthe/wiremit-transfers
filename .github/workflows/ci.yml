@@ -44,4 +44,5 @@ jobs:
           SPRING_DATASOURCE_URL: jdbc:postgresql://localhost:5432/wiremit
           SPRING_DATASOURCE_USERNAME: postgres
           SPRING_DATASOURCE_PASSWORD: postgres
+          SPRING_SQL_INIT_MODE: always
         run: chmod +x mvnw && ./mvnw clean test
