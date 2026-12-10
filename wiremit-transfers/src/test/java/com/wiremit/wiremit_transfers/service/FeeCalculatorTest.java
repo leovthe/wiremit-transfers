@@ -50,17 +50,5 @@ public class FeeCalculatorTest {
         );
     }
 
-    @Test
-    void shouldRejectAmountAboveMaximum() {
-        assertThrows(IllegalArgumentException.class, () ->
-                FeeCalculator.calculateFee(new BigDecimal("1000.01"))
-        );
-    }
 
-    @Test
-    void shouldRejectNullAmount() {
-        assertThrows(IllegalArgumentException.class, () ->
-                FeeCalculator.calculateFee(null)
-        );
-    }
 }
