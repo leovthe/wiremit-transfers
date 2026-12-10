@@ -10,7 +10,7 @@
 -- Stores customer personal and account details
 -- ==========================================
 
-CREATE TABLE customers (
+CREATE TABLE IF NOT EXISTS customers (
 
     -- Unique identifier generated automatically
                            id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -44,7 +44,7 @@ CREATE TABLE customers (
 -- Each recipient belongs to one customer
 -- ==========================================
 
-CREATE TABLE recipients (
+CREATE TABLE IF NOT EXISTS recipients (
 
     -- Unique recipient identifier
                             id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
@@ -88,7 +88,7 @@ CREATE TABLE recipients (
 -- Stores money transfer transactions
 -- ==========================================
 
-CREATE TABLE transfers (
+CREATE TABLE IF NOT EXISTS transfers (
 
     -- Unique transfer identifier
                            id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
