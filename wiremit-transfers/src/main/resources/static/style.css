@@ -1,0 +1,126 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f4f6f9;
+    color: #333;
+}
+
+header {
+    background: #172b4d;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+
+header h1 {
+    margin: 0 0 8px;
+}
+
+header p {
+    margin: 0 0 15px;
+}
+
+#healthStatus {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+main {
+    width: 90%;
+    max-width: 850px;
+    margin: 25px auto;
+}
+
+section {
+    background: white;
+    padding: 22px;
+    margin-bottom: 20px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+section h2 {
+    margin-top: 0;
+    color: #172b4d;
+    font-size: 20px;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input,
+select {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 15px;
+}
+
+button {
+    background: #172b4d;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 5px;
+}
+
+button:hover {
+    background: #254575;
+}
+
+#healthStatus.success {
+    color: #7CFC98;
+}
+
+#healthStatus.error {
+    color: #ff9999;
+}
+
+.result {
+    margin-top: 15px;
+    padding: 12px;
+    background: #f4f6f9;
+    border-radius: 4px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.error-message {
+    color: #b42318;
+    font-weight: bold;
+}
+
+.transfer-item {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+.transfer-item:last-child {
+    border-bottom: none;
+}
+
+@media (max-width: 600px) {
+    main {
+        width: 95%;
+    }
+
+    section {
+        padding: 16px;
+    }
+}
