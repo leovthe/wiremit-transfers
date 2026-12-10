@@ -144,6 +144,55 @@ public class TransferControllerTest {
     }
 
 
+    // Test retrieving all transfers belonging to a customer
+    @Test
+    void shouldRetrieveCustomerTransfersSuccessfully() throws Exception {
+
+        Customer customer = createTestCustomer();
+
+        createTestTransferForCustomer(customer, "PENDING");
+        createTestTransferForCustomer(customer, "PAID");
+
+        mockMvc.perform(get("/customers/" + customer.getId() + "/transfers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(2));
+    }
+
+
+    // Test filtering customer transfers by status
+    @Test
+    void shouldFilterCustomerTransfersByStatus() throws Exception {
+
+        Customer customer = createTestCustomer();
+
+        createTestTransferForCustomer(customer, "PENDING");
+        createTestTransferForCustomer(customer, "PAID");
+
+        mockMvc.perform(get("/customers/" + customer.getId() + "/transfers")
+                        .param("status", "PENDING"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.length()").value(1))
+                .andExpect(jsonPath("$[0].status").value("PENDING"));
+    }
+
+
+    // Test that customer transfers are returned newest first
+    @Test
+    void shouldReturnCustomerTransfersNewestFirst() throws Exception {
+
+        Customer customer = createTestCustomer();
+
+        Transfer firstTransfer =
+                createTestTransferForCustomer(customer, "PENDING");
+
+        Transfer secondTransfer =
+                createTestTransferForCustomer(customer, "PAID");
+
+        mockMvc.perform(get("/customers/" + customer.getId() + "/transfers"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].id").value(secondTransfer.getId()))
+                .andExpect(jsonPath("$[1].id").value(firstTransfer.getId()));
+    }
 
 
     // Helper method to create a test customer
