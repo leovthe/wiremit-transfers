@@ -207,7 +207,7 @@ Additional fields, including PIN hash and confirmation code, were included in th
 
 ## 15. Limitations and Future Improvements
 
-Possible improvements include:
+Possible improvements when given more time include:
 
 - Implementing customer registration and authentication.
 - Adding PIN hashing and verification.
